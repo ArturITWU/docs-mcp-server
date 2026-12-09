@@ -59,7 +59,7 @@ export function RenameLibraryDialog({
     try {
       const result = await renameLibrary.mutateAsync({ library, newName: trimmed });
       onRenamed(result.newName);
-      await utils.invalidate();
+      await utils.listLibraries.invalidate();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
